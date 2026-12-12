@@ -8,6 +8,7 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 export default tseslint.config(
   {
     ignores: [
+      '.github/**',
       '**/node_modules/**',
       '**/dist/**',
       '**/coverage/**',
