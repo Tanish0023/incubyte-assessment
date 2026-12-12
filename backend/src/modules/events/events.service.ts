@@ -25,6 +25,14 @@ export const eventsService = {
     return eventsRepository.create(input);
   },
 
+  async getEventById(id: string): Promise<Event> {
+    const event = await eventsRepository.findActiveById(id);
+    if (!event) {
+      throw new HttpError(404, 'Event not found');
+    }
+    return event;
+  },
+
   async listUpcomingEvents(
     query: ListEventsQuery,
   ): Promise<{ events: Event[]; pagination: PaginationMeta }> {

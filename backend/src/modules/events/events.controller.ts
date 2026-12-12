@@ -21,6 +21,18 @@ export const eventsController = {
     }
   },
 
+  async getById(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const event = await eventsService.getEventById(req.params.id as string);
+      res.status(200).json({
+        status: 'success',
+        data: { event },
+      });
+    } catch (err) {
+      next(err);
+    }
+  },
+
   async list(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const result = await eventsService.listUpcomingEvents(

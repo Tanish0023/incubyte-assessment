@@ -17,6 +17,7 @@ const router: Router = Router();
 
 router.get('/', validateQuery(listEventsQuerySchema), eventsController.list);
 router.get('/search', validateQuery(searchEventsQuerySchema), eventsController.search);
+router.get('/:id', validateParams(eventIdParamSchema), eventsController.getById);
 
 router.post(
   '/',
